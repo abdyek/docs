@@ -1,1 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#a855f7"/><path d="M10 8v9a6 6 0 0 0 12 0V8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Umono">
+  <title>Umono</title>
+  <rect width="512" height="512" rx="112" fill="#15131c"/>
+  <path fill="#f2ede4" d="M212.8 108.9A6 6 0 0 1 221.8 114.1L221.8 264.8A34.2 34.2 0 0 0 256 299L256 299A34.2 34.2 0 0 0 290.2 264.8L290.2 114.1A6 6 0 0 1 299.2 108.9L395.7 164.6A18.5 18.5 0 0 1 405 180.7L405 331.3A18.5 18.5 0 0 1 395.7 347.4L265.3 422.7A18.5 18.5 0 0 1 246.8 422.7L116.3 347.4A18.5 18.5 0 0 1 107 331.3L107 180.7A18.5 18.5 0 0 1 116.3 164.6Z"/>
+</svg>

@@ -106,7 +106,7 @@ Umono keeps these files in the site directory:
 | --- | --- |
 | `umono.previous` | The program before the last update |
 | `umono.json.previous` | Its `umono.json` |
-| `umono.db.previous` | The database before the last update **that changed the database** |
+| `umono.db.previous` | The database before the last update **that changed the database**. On a site set up with v0.11 or later, an empty database until the first such update |
 
 :::caution
 Do not put `umono.previous` and `umono.db.previous` back together. Every update replaces `umono.previous`, but only an update that changes the database replaces `umono.db.previous`. The two can be from different versions, and the database can be much older than the program.
@@ -132,6 +132,10 @@ Do not go from v0.11 back to v0.10 this way. The update to v0.11 always changes 
 A site on the previous version misses the fixes of the new one. Turn the settings on again as soon as you can.
 
 ### The previous database
+
+:::caution
+Umono also writes `umono.db.previous` on the first start of a new site. On a site set up with v0.11 or later, the file is the empty database of that first start until an update changes the database for the first time. Do not put it back in that case: the site would lose all its content.
+:::
 
 Everything that was written to the database after the backup is lost: pages, settings and media entries. Files in `uploads/` are not touched.
 

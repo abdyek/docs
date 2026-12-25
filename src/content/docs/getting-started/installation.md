@@ -145,7 +145,7 @@ umono completion fish > ~/.config/fish/completions/umono.fish
 
 Run the install script again. It replaces the CLI with the latest release.
 
-Each Umono release names the oldest CLI that can install it. When your CLI is older, `umono create` and `umono upgrade` stop before they download anything, with the error `CLI version incompatible` and the version they need. Update the CLI and run the command again.
+Each Umono release names the oldest CLI that can install it. When your CLI is older, `umono create` and `umono upgrade` stop before they download the archive, with the error `CLI version incompatible` and the version they need. Update the CLI and run the command again.
 
 ## Next
 

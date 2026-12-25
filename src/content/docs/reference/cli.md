@@ -11,7 +11,11 @@ The site commands run in the directory of a site, except `create`.
 
 ### `umono create <name>`
 
-Creates a site in the new directory `<name>` with the latest Umono release. Asks for the username and password of the admin account and the port (`8999` by default). Downloads the release for the platform, verifies its checksum and writes `.env`. Stops when the directory exists or when the release requires a newer CLI.
+Creates a site in the new directory `<name>` with the latest Umono release. Asks for the username and password of the admin account and the port (`8999` by default). Downloads the release for the platform, verifies its [signature](/getting-started/updating-umono/#the-signature) and checksum and writes `.env`. Stops when the directory exists, when the release cannot be verified or when it requires a newer CLI.
+
+| Flag | |
+| --- | --- |
+| `--version` | Install this Umono release, `v0.10.2` for example, instead of the latest. A release older than v0.11.0 has no signature: only its checksum is verified, and the CLI says so. Since v0.6 |
 
 ### `umono up`
 
@@ -39,7 +43,11 @@ Shows whether Umono is running, with its process ID, port and address.
 
 ### `umono upgrade`
 
-Moves the site to the latest Umono release ([Updating Umono](/getting-started/updating-umono/)). Replaces the `umono` program and `umono.json` and keeps `umono.db`, `.env`, `uploads/` and `themes/`. Stops before any change when the release requires a newer CLI or when an installed theme is outside the Theme API range of the release. Restart Umono afterwards.
+Moves the site to the latest Umono release ([Updating Umono](/getting-started/updating-umono/)). Replaces the `umono` program and `umono.json` and keeps `umono.db`, `.env`, `uploads/` and `themes/`. When the site is already on the latest release, it says so and downloads nothing.
+
+Before it replaces anything, it verifies the [signature](/getting-started/updating-umono/#the-signature) and checksum of the release and tries the new version on a copy of the database. Nothing in the site changes when the release cannot be verified, when the trial does not pass, when the release requires a newer CLI or when an installed theme is outside the Theme API range of the release.
+
+The replaced files stay in the site directory as `umono.previous` and `umono.json.previous`, until the next update replaces them ([Go back by hand](/getting-started/automatic-updates/#go-back-by-hand)). Restart Umono afterwards.
 
 | Flag | |
 | --- | --- |
@@ -51,7 +59,7 @@ Generates `UMONO_SECRET`, the key that encrypts stored secrets such as storage c
 
 ### `umono secret rotate`
 
-Generates a new `UMONO_SECRET` and re-encrypts every stored secret with it. The old `.env` is kept as `.env.old` while the rotation runs and removed when it succeeds. Umono must be stopped.
+Generates a new `UMONO_SECRET` and re-encrypts every stored secret with it. The old `.env` is kept as `.env.old` while the rotation runs and removed when it succeeds. Stops without changing anything when there is no `umono.db` in the directory. Umono must be stopped.
 
 ### `umono version`
 

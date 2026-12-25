@@ -7,6 +7,8 @@ sidebar:
 
 A Umono site is managed with the Umono CLI. It downloads Umono, creates a site, starts and stops it and updates it. It is also the tool to develop themes.
 
+If you do not want to install the CLI on your machine, you can run Umono [with Docker](/getting-started/docker/). That way is not recommended.
+
 ## Requirements
 
 - Linux or macOS, on amd64 or arm64.
@@ -143,7 +145,7 @@ umono completion fish > ~/.config/fish/completions/umono.fish
 
 ## Update the CLI
 
-Run the install script again. It replaces the CLI with the latest release.
+Run the install script again. It replaces the CLI with the latest release. If you run Umono with Docker, [refresh the image](/getting-started/docker/#refresh-the-image) instead.
 
 Each Umono release names the oldest CLI that can install it. When your CLI is older, `umono create` and `umono upgrade` stop before they download the archive, with the error `CLI version incompatible` and the version they need. Update the CLI and run the command again.
 

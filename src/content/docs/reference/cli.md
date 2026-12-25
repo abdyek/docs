@@ -59,7 +59,7 @@ Generates `UMONO_SECRET`, the key that encrypts stored secrets such as storage c
 
 ### `umono secret rotate`
 
-Generates a new `UMONO_SECRET` and re-encrypts every stored secret with it. The old `.env` is kept as `.env.old` while the rotation runs and removed when it succeeds. Umono must be stopped.
+Generates a new `UMONO_SECRET` and re-encrypts every stored secret with it. The old `.env` is kept as `.env.old` while the rotation runs and removed when it succeeds. Stops without changing anything when there is no `umono.db` in the directory. Umono must be stopped.
 
 ### `umono version`
 

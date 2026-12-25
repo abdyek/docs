@@ -32,6 +32,7 @@ export default defineConfig({
 					label: 'Reference',
 					items: [
 						'reference/cli',
+						'reference/admin-api',
 						'reference/theme-toml',
 						'reference/attributes-toml',
 						{ label: 'Contracts', items: [{ autogenerate: { directory: 'reference/contracts' } }] },

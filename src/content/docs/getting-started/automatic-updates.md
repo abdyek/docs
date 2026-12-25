@@ -128,8 +128,10 @@ mv umono umono.new
 mv umono.json umono.json.new
 cp umono.previous umono
 cp umono.json.previous umono.json
-umono up -d
+umono up
 ```
+
+Use `umono up` without `-d` here. With `-d`, the output of the program is not shown, and the CLI says that Umono started even when the program does not start.
 
 This works when the update did not change the database. If it did, the previous program does not start and says that the database is newer than the binary. Move `umono.new` and `umono.json.new` back to their old names then.
 

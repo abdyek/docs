@@ -24,7 +24,7 @@ It then downloads the latest Umono release for your platform, verifies its check
 | --- | --- |
 | `umono` | The Umono program |
 | `umono.json` | Which CLI and which themes this Umono release works with |
-| `.env` | The configuration: the port, the database file, the admin account and the key that encrypts stored secrets |
+| `.env` | The configuration: the port, the admin account and the key that encrypts stored secrets |
 | `.env.example` | The configuration keys with their defaults |
 
 The database, `umono.db`, is created on the first start. Media you upload is stored under `uploads/`, and themes you install under `themes/`.

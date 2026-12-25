@@ -34,7 +34,7 @@ umono version
 
 ## Verify the signature
 
-Every release of the CLI since v0.6.0 and of Umono since v0.11.0 is signed with the release key of Umono. The signature is made with [minisign](https://jedisct1.github.io/minisign/), and the key is not on GitHub. Somebody who gets access to the releases on GitHub can publish a forged release, but cannot sign it.
+Every release of the CLI since v0.6.0 and of Umono since v0.11.0 is signed with the release key of Umono. The signature is made with [minisign](https://jedisct1.github.io/minisign/), and the secret key is not on GitHub. Somebody who gets access to the releases on GitHub can publish a forged release, but cannot sign it.
 
 The signed file is `checksums.txt` of the release, which holds the SHA-256 checksum of every archive.
 

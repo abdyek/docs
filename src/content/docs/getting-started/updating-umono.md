@@ -52,4 +52,6 @@ The same message also appears for a forged release. If no new key is announced o
 
 ## Between versions
 
+A site older than v0.10 has to move to v0.10 before it can be upgraded to the latest release: [Before v0.10](/upgrading/before-v0-10/).
+
 Some releases change how existing content renders. Read the upgrade notes of the versions you skip: [v0.8 to v0.9](/upgrading/v0-8-to-v0-9/).

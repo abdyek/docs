@@ -100,6 +100,8 @@ cd ../my-site
 umono up -d
 ```
 
+If a service manager runs your site, stop the service, point it to the old directory and start it again, instead of running these commands.
+
 What you changed in the new site in the meantime is not in the old one.
 
 Keep the old directory until you are sure that the new site works. Do not run both at the same time: they use the same port.

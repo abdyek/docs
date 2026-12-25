@@ -112,6 +112,12 @@ Umono keeps these files in the site directory:
 Do not put `umono.previous` and `umono.db.previous` back together. Every update replaces `umono.previous`, but only an update that changes the database replaces `umono.db.previous`. The two can be from different versions, and the database can be much older than the program.
 :::
 
+:::caution
+The steps below use `umono down` and `umono up`. `umono down` only stops a site that was started with `umono up`. If a service manager such as systemd runs your site, it says that Umono is not running, and the site keeps running while the next commands replace its files.
+
+On such a site, stop the service instead of running `umono down`, and start it instead of running `umono up`. Before you touch a file, check that the site has stopped: look at the status of the service, or check that the address of the site no longer answers.
+:::
+
 ### The previous program
 
 First turn off **Apply patch updates automatically** and **Apply minor updates automatically**, or the site updates itself again at the next check. Then, in the site directory:

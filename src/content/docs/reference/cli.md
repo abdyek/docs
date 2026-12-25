@@ -43,7 +43,11 @@ Shows whether Umono is running, with its process ID, port and address.
 
 ### `umono upgrade`
 
-Moves the site to the latest Umono release ([Updating Umono](/getting-started/updating-umono/)). Replaces the `umono` program and `umono.json` and keeps `umono.db`, `.env`, `uploads/` and `themes/`. Stops before any change when the release requires a newer CLI or when an installed theme is outside the Theme API range of the release. Restart Umono afterwards.
+Moves the site to the latest Umono release ([Updating Umono](/getting-started/updating-umono/)). Replaces the `umono` program and `umono.json` and keeps `umono.db`, `.env`, `uploads/` and `themes/`. When the site is already on the latest release, it says so and downloads nothing.
+
+Before it replaces anything, it verifies the [signature](/getting-started/updating-umono/#the-signature) and checksum of the release and tries the new version on a copy of the database. Nothing in the site changes when the release cannot be verified, when the trial does not pass, when the release requires a newer CLI or when an installed theme is outside the Theme API range of the release.
+
+The replaced files stay in the site directory as `umono.previous` and `umono.json.previous`, until the next update replaces them ([Go back by hand](/getting-started/automatic-updates/#go-back-by-hand)). Restart Umono afterwards.
 
 | Flag | |
 | --- | --- |

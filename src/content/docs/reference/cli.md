@@ -11,7 +11,11 @@ The site commands run in the directory of a site, except `create`.
 
 ### `umono create <name>`
 
-Creates a site in the new directory `<name>` with the latest Umono release. Asks for the username and password of the admin account and the port (`8999` by default). Downloads the release for the platform, verifies its checksum and writes `.env`. Stops when the directory exists or when the release requires a newer CLI.
+Creates a site in the new directory `<name>` with the latest Umono release. Asks for the username and password of the admin account and the port (`8999` by default). Downloads the release for the platform, verifies its [signature](/getting-started/updating-umono/#the-signature) and checksum and writes `.env`. Stops when the directory exists, when the release cannot be verified or when it requires a newer CLI.
+
+| Flag | |
+| --- | --- |
+| `--version` | Install this Umono release, `v0.10.2` for example, instead of the latest. A release older than v0.11.0 has no signature: only its checksum is verified, and the CLI says so. Since v0.6 |
 
 ### `umono up`
 

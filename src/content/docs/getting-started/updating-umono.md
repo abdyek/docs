@@ -40,7 +40,7 @@ The upgrade checks two things first and stops when one fails, before anything is
 
 ## When the release key changes
 
-Every release is signed since v0.11, and Umono and the CLI only accept a release signed with the key they know. If the key ever has to be replaced, a site cannot verify the new releases: it does not apply them, and the admin panel says that a release could not be verified. When the [release notes](https://github.com/umono-cms/umono/releases) announce a new key, install the CLI again, which brings the new key, and upgrade by hand:
+Every release is signed since v0.11, and Umono and the CLI only accept a release signed with the key they know. If the key ever has to be replaced, a site cannot verify the new releases: it does not apply them, and the admin panel says that a release could not be verified. A new key is announced on [umono.io](https://umono.io). When it is, install the CLI again, which brings the new key, and upgrade by hand:
 
 ```sh
 curl -fsSL https://umono.io/install.sh | sh
@@ -48,7 +48,7 @@ umono upgrade
 umono restart
 ```
 
-The same message also appears for a forged release. If no new key was announced, do not install the release.
+The same message also appears for a forged release. If no new key is announced on umono.io, do not install the release, and do not install the CLI again for it.
 
 ## Between versions
 

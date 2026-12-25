@@ -5,6 +5,8 @@ sidebar:
   order: 3
 ---
 
+Since v0.11, Umono applies patches by itself ([Automatic updates](/getting-started/automatic-updates/)). This page is about updating by hand.
+
 `umono upgrade` moves a site to the latest Umono release. Run it in the site directory:
 
 ```sh
@@ -14,6 +16,19 @@ umono restart
 
 The upgrade replaces the `umono` program and `umono.json`. Your content and settings stay where they are: `umono.db`, `.env`, `uploads/` and `themes/` are not touched. The running Umono keeps running the old version until it is restarted. On the next start, Umono updates the database to the new version by itself.
 
+After the update, look at **System → Errors** in the admin panel. The list is computed again in the background on every start, and shows any part of a page that the new version does not render.
+
+## Sites that run as a service
+
+If a service manager such as systemd runs your site, restart the service after `umono upgrade` instead of running `umono up` or `umono restart`:
+
+```sh
+umono upgrade
+sudo systemctl restart my-site
+```
+
+Since v0.11, a new version that is started while the old process still runs waits 10 seconds for the port. Then it says that the port is in use and exits without changing anything. Stop the old process and start the site again, and the update is applied.
+
 ## Before the download
 
 The upgrade checks two things first and stops when one fails, before anything is changed:
@@ -22,6 +37,18 @@ The upgrade checks two things first and stops when one fails, before anything is
 - **The installed themes.** Every Umono release supports a range of Theme API versions, and every theme is built for one of them. The CLI does not know which of your themes are active, so it checks all of them under `themes/`. When a theme is outside the range of the new release, the upgrade stops and lists the themes and the reason.
 
 `umono upgrade --allow-theme-break` upgrades anyway and only lists the themes. An active theme among them stops working after the restart: its pages keep their content and are rendered in Umono's default look until you activate a theme that works with the new release.
+
+## When the release key changes
+
+Every release is signed since v0.11, and Umono and the CLI only accept a release signed with the key they know. If the key ever has to be replaced, a site cannot verify the new releases: it does not apply them, and the admin panel says that a release could not be verified. When the [release notes](https://github.com/umono-cms/umono/releases) announce a new key, install the CLI again, which brings the new key, and upgrade by hand:
+
+```sh
+curl -fsSL https://umono.io/install.sh | sh
+umono upgrade
+umono restart
+```
+
+The same message also appears for a forged release. If no new key was announced, do not install the release.
 
 ## Between versions
 

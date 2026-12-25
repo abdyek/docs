@@ -122,7 +122,7 @@ An applied update is not a reason, and neither are checks that are turned off. W
 
 When the trial finds more than one problem, `reason` is `theme` only if all of them are about themes, and `detail` lists them all.
 
-An update stuck at `check` because of a `theme` goes through once you install a fixed version of the theme or activate another one. `umono upgrade --allow-theme-break` applies it anyway, and the pages of that theme are then rendered in Umono's default look.
+An update stuck at `check` because of a `theme` goes through once you install a fixed version of the theme or activate another one. `umono upgrade --allow-theme-break` applies it anyway, and the pages of that theme are then rendered in Umono's default look ([When an update is stuck](/getting-started/automatic-updates/#when-an-update-is-stuck)).
 
 ### The last check
 
